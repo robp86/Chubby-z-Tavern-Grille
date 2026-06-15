@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chubby'z Tavern &amp; Grille | Award-Winning Wings · Port Charlotte, FL</title>
+  <meta name="description" content="Charlotte County's award-winning wings. 50¢ wings every Tuesday, Thursday &amp; Sunday. Full menu, full bar, outdoor deck. 4109 Tamiami Trl, Port Charlotte, FL · (941) 613-0002">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Chubby'z Tavern & Grille",
+    "image": "Wings and Sauce.jpg",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "4109 Tamiami Trl",
+      "addressLocality": "Port Charlotte",
+      "addressRegion": "FL",
+      "postalCode": "33952",
+      "addressCountry": "US"
+    },
+    "telephone": "+19416130002",
+    "servesCuisine": "American",
+    "priceRange": "$",
+    "openingHours": ["Mo-Sa 11:00-02:00", "Su 11:00-00:00"]
+  }
+  </script>
+
+  <style>
+    /* ─── RESET & VARIABLES ─────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange:       #FF6B1A;
+      --orange-deep:  #E55A0E;
+      --amber:        #FFA833;
+      --glow:         rgba(255,107,26,.45);
+      --faint:        rgba(255,107,26,.08);
+      --dark:         #0A0A0A;
+      --dark-card:    #141414;
+      --dark-section: #0F0F0F;
+      --border:       #1E1E1E;
+      --border-lit:   #2A2A2A;
+      --cream:        #F2ECE3;
+      --white:        #FFFFFF;
+      --muted:        #888888;
+      --muted-light:  #AAAAAA;
+      --ff-display:   'Bebas Neue', sans-serif;
+      --ff-body:      'Inter', sans-serif;
+      --max:          1200px;
+      --nav-h:        70px;
+      --radius:       6px;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--ff-body);
+      background: var(--dark);
+      color: var(--cream);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button { cursor: pointer; font-family: var(--ff-body); border: none; }
+
+    /* ─── CONTAINER ─────────────────────────────────────────── */
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+
+    /* ─── TYPOGRAPHY UTILITIES ──────────────────────────────── */
+    .label {
+      display: inline-block;
+      font-size: .7rem; font-weight: 700;
+      letter-spacing: .2em; text-transform: uppercase;
+      color: var(--orange); margin-bottom: 14px;
+    }
+
+    .title {
+      font-family: var(--ff-display);
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      line-height: .97; letter-spacing: .02em;
+      color: var(--white); margin-bottom: 18px;
+    }
+
+    .subtitle {
+      font-size: clamp(.95rem, 2vw, 1.1rem);
+      color: var(--muted-light); line-height: 1.75; max-width: 580px;
+    }
+
+    /* ─── BUTTONS ────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 30px; border-radius: var(--radius);
+      font-weight: 700; font-size: .85rem;
+      letter-spacing: .06em; text-transform: uppercase;
+      transition: all .25s ease;
+    }
+
+    .btn-primary { background: var(--orange); color: #fff; }
+    .btn-primary:hover { background: var(--amber); transform: translateY(-2px); box-shadow: 0 10px 32px var(--glow); }
+
+    .btn-outline { background: transparent; color: var(--cream); border: 2px solid rgba(255,255,255,.3); }
+    .btn-outline:hover { border-color: var(--orange); color: var(--orange); transform: translateY(-2px); }
+
+    .btn-white { background: #fff; color: var(--orange); }
+    .btn-white:hover { background: var(--cream); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,.25); }
+
+    /* ─── SCROLL REVEAL ─────────────────────────────────────── */
+    .rev    { opacity: 0; transform: translateY(36px); transition: opacity .65s ease, transform .65s ease; }
+    .rev-l  { opacity: 0; transform: translateX(-36px); transition: opacity .65s ease, transform .65s ease; }
+    .rev-r  { opacity: 0; transform: translateX(36px); transition: opacity .65s ease, transform .65s ease; }
+    .rev.on, .rev-l.on, .rev-r.on { opacity: 1; transform: none; }
+
+    /* ─── NAV ────────────────────────────────────────────────── */
+    .nav {
+      position: fixed; inset: 0 0 auto;
+      height: var(--nav-h); z-index: 900;
+      transition: background .3s, backdrop-filter .3s, box-shadow .3s;
+    }
+    .nav.scrolled {
+      background: rgba(10,10,10,.93);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 100%; max-width: var(--max); margin: 0 auto; padding: 0 28px; gap: 20px;
+    }
+
+    .nav-brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .nav-brand img { height: 48px; width: auto; object-fit: contain; }
+    .nav-brand-text { display: flex; flex-direction: column; line-height: 1; }
+    .nav-brand-name { font-family: var(--ff-display); font-size: 1.5rem; letter-spacing: .04em; color: #fff; }
+    .nav-brand-sub  { font-size: .58rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--orange); margin-top: 2px; }
+
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a { font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-light); transition: color .2s; }
+    .nav-links a:hover { color: var(--orange); }
+
+    .nav-right { display: flex; align-items: center; gap: 16px; }
+    .nav-phone { font-size: .82rem; font-weight: 600; color: var(--cream); letter-spacing: .05em; }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; padding: 4px; background: none; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--cream); transition: .3s; }
+
+    /* ─── MOBILE MENU ────────────────────────────────────────── */
+    .mobile-menu {
+      display: none; position: fixed; inset: 0; z-index: 899;
+      background: rgba(8,8,8,.97);
+      flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-family: var(--ff-display); font-size: 2.8rem; letter-spacing: .08em; color: var(--cream); transition: color .2s; }
+    .mobile-menu a:hover { color: var(--orange); }
+    .mobile-close { position: absolute; top: 22px; right: 26px; background: none; color: var(--muted); font-size: 1.6rem; }
+
+    /* ─── HERO ───────────────────────────────────────────────── */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center; overflow: hidden;
+      background: #120800;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      transform: scale(1.08); transform-origin: center;
+    }
+    .hero-bg img {
+      width: 100%; height: 100%; object-fit: cover;
+      opacity: .28; will-change: transform;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(120deg, rgba(0,0,0,.94) 0%, rgba(8,4,0,.82) 55%, rgba(12,6,0,.6) 100%);
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      width: 100%; max-width: var(--max); margin: 0 auto;
+      padding: 130px 28px 100px;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(255,107,26,.12); border: 1px solid rgba(255,107,26,.35);
+      border-radius: 100px; padding: 7px 18px;
+      font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--amber); margin-bottom: 28px;
+    }
+    .hero-badge::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--orange);
+      animation: pulse-dot 2s infinite;
+    }
+    @keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.4)} }
+
+    .hero-title {
+      font-family: var(--ff-display);
+      font-size: clamp(3.8rem, 11vw, 9rem);
+      line-height: .93; letter-spacing: .02em;
+      color: #fff; margin-bottom: 10px;
+    }
+    .hero-title .accent { color: var(--orange); text-shadow: 0 0 80px rgba(255,107,26,.5); display: block; }
+
+    .hero-sub { font-size: clamp(1rem, 2.2vw, 1.2rem); color: var(--muted-light); max-width: 520px; line-height: 1.75; margin-bottom: 36px; }
+
+    .hero-wing-call {
+      display: inline-flex; align-items: center; gap: 14px;
+      background: var(--orange); border-radius: var(--radius);
+      padding: 14px 24px; margin-bottom: 40px;
+    }
+    .hero-wing-call .price {
+      font-family: var(--ff-display); font-size: 2.4rem; line-height: 1; color: #fff;
+    }
+    .hero-wing-call .detail { line-height: 1.3; }
+    .hero-wing-call .detail strong { display: block; font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #fff; }
+    .hero-wing-call .detail span { font-size: .7rem; color: rgba(255,255,255,.75); font-weight: 500; letter-spacing: .06em; }
+
+    .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .hero-scroll {
+      position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      color: var(--muted); font-size: .65rem; letter-spacing: .2em; text-transform: uppercase;
+      animation: bob 2.5s ease-in-out infinite;
+    }
+    .hero-scroll svg { width: 18px; height: 18px; opacity: .5; }
+    @keyframes bob { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+    /* ─── WING NIGHTS STRIP ──────────────────────────────────── */
+    .wing-strip {
+      background: var(--orange);
+      padding: 22px 0; overflow: hidden; position: relative;
+    }
+    .wing-strip::before, .wing-strip::after {
+      content: ''; position: absolute; inset: 0;
+      background: repeating-linear-gradient(90deg, transparent, transparent 200px, rgba(255,255,255,.06) 200px, rgba(255,255,255,.06) 201px);
+    }
+
+    .wing-strip-inner {
+      display: flex; align-items: center; justify-content: center;
+      gap: 48px; flex-wrap: wrap; position: relative; z-index: 1;
+    }
+    .wing-strip-item {
+      display: flex; align-items: center; gap: 10px;
+      font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #fff;
+    }
+    .wing-strip-price {
+      font-family: var(--ff-display); font-size: 1.6rem; color: #fff; line-height: 1;
+    }
+    .wing-strip-sep { color: rgba(255,255,255,.3); font-size: 1.2rem; }
+
+    /* ─── WINGS FEATURE ──────────────────────────────────────── */
+    .wings-section { padding: 100px 0; background: var(--dark-section); position: relative; }
+    .wings-section::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--orange), transparent);
+    }
+
+    .wings-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: center; margin-bottom: 60px;
+    }
+
+    .wings-img { position: relative; border-radius: 8px; overflow: hidden; aspect-ratio: 4/3; background: #2A1200; }
+    .wings-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+    .wings-img:hover img { transform: scale(1.05); }
+    .wings-img-badge {
+      position: absolute; bottom: 16px; left: 16px; z-index: 2;
+      background: var(--orange); border-radius: var(--radius);
+      padding: 7px 14px; font-size: .68rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #fff;
+    }
+
+    .wings-text { padding: 0 10px; }
+    .wings-desc { font-size: 1rem; color: var(--muted-light); line-height: 1.8; margin-bottom: 30px; }
+
+    .flavor-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 32px;
+    }
+    .flavor {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 14px; background: var(--dark-card); border: 1px solid var(--border-lit);
+      border-radius: var(--radius); transition: all .2s;
+    }
+    .flavor:hover { border-color: var(--orange); background: var(--faint); transform: translateY(-2px); }
+    .flavor-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); flex-shrink: 0; }
+    .flavor-name { font-size: .82rem; font-weight: 600; color: var(--cream); }
+
+    .wings-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .wings-pair-img { border-radius: 8px; overflow: hidden; aspect-ratio: 4/3; background: #1A0A00; }
+    .wings-pair-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+    .wings-pair-img:hover img { transform: scale(1.06); }
+
+    /* ─── WEEKLY SPECIALS ────────────────────────────────────── */
+    .specials-section { padding: 90px 0; background: var(--dark); }
+
+    .specials-grid {
+      display: grid; grid-template-columns: repeat(7, 1fr);
+      gap: 8px; margin-top: 48px;
+    }
+
+    .special-card {
+      background: var(--dark-card); border: 1px solid var(--border-lit);
+      border-radius: 8px; padding: 20px 14px;
+      text-align: center; transition: all .25s;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .special-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,.4); }
+
+    .special-card.wing-night {
+      background: rgba(255,107,26,.07);
+      border-color: rgba(255,107,26,.35);
+    }
+    .special-card.wing-night:hover { border-color: var(--orange); box-shadow: 0 16px 40px rgba(255,107,26,.15); }
+    .special-card.today {
+      border-color: var(--orange) !important;
+      background: rgba(255,107,26,.12) !important;
+      box-shadow: 0 0 0 1px var(--orange), 0 12px 40px rgba(255,107,26,.2);
+    }
+
+    .special-day { font-size: .62rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+    .special-card.today .special-day { color: var(--orange); }
+
+    .special-icon { font-size: 1.5rem; margin: 4px 0; }
+
+    .special-price {
+      font-family: var(--ff-display); font-size: 1.7rem; line-height: 1;
+      color: var(--white);
+    }
+    .special-card.wing-night .special-price { color: var(--orange); font-size: 2rem; }
+
+    .special-desc { font-size: .72rem; color: var(--muted-light); line-height: 1.4; font-weight: 500; }
+
+    .today-tag {
+      display: inline-block; background: var(--orange); border-radius: 100px;
+      padding: 3px 10px; font-size: .6rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #fff;
+      animation: pulse-tag .8s ease-in-out infinite alternate;
+    }
+    @keyframes pulse-tag { from{opacity:1} to{opacity:.7} }
+
+    /* ─── MENU SECTION ───────────────────────────────────────── */
+    .menu-section { padding: 100px 0; background: var(--dark-section); }
+
+    .menu-tabs {
+      display: flex; gap: 4px; flex-wrap: nowrap; overflow-x: auto;
+      background: var(--dark-card); border: 1px solid var(--border-lit);
+      border-radius: 8px; padding: 4px; margin: 40px 0 32px;
+      scrollbar-width: none;
+    }
+    .menu-tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex: 1; min-width: 110px; padding: 10px 14px;
+      border-radius: 5px; background: transparent;
+      color: var(--muted); font-size: .76rem; font-weight: 700;
+      letter-spacing: .09em; text-transform: uppercase; white-space: nowrap;
+      transition: all .2s;
+    }
+    .tab-btn:hover { color: var(--cream); }
+    .tab-btn.active { background: var(--orange); color: #fff; }
+
+    .tab-panel { display: none; }
+    .tab-panel.active {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px,1fr));
+      gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+      animation: fade-in .3s ease;
+    }
+    @keyframes fade-in { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+
+    .menu-item {
+      background: var(--dark-card); padding: 18px 22px;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+      transition: background .2s;
+    }
+    .menu-item:hover { background: #181818; }
+    .menu-item-name { font-size: .9rem; font-weight: 700; color: var(--cream); margin-bottom: 3px; }
+    .menu-item-desc { font-size: .78rem; color: var(--muted); line-height: 1.5; }
+    .menu-item-price {
+      font-family: var(--ff-display); font-size: 1.25rem; color: var(--orange);
+      white-space: nowrap; flex-shrink: 0;
+    }
+
+    .menu-note { text-align: center; color: var(--muted); font-size: .82rem; margin-top: 22px; }
+    .menu-note a { color: var(--orange); }
+
+    /* ─── ABOUT SECTION ──────────────────────────────────────── */
+    .about-section { padding: 100px 0; background: var(--dark); }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+
+    .about-img-wrap { position: relative; }
+    .about-img-main { border-radius: 8px; overflow: hidden; aspect-ratio: 4/3; background: #1A0D00; }
+    .about-img-main img { width: 100%; height: 100%; object-fit: cover; }
+    .about-img-badge {
+      position: absolute; bottom: -20px; right: -20px; z-index: 2;
+      background: var(--dark-card); border: 3px solid var(--dark);
+      border-radius: 8px; padding: 14px 18px; text-align: center;
+      box-shadow: 0 8px 32px rgba(0,0,0,.5);
+    }
+    .about-img-badge .big { font-family: var(--ff-display); font-size: 2.5rem; line-height: 1; color: var(--orange); }
+    .about-img-badge .small { font-size: .65rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-light); }
+
+    .about-body { font-size: 1rem; color: var(--muted-light); line-height: 1.8; margin-bottom: 22px; }
+
+    .about-quote {
+      background: var(--dark-card); border-left: 3px solid var(--orange);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 18px 22px; margin: 28px 0;
+    }
+    .about-quote p { font-size: .88rem; font-style: italic; color: var(--cream); line-height: 1.65; margin-bottom: 8px; }
+    .about-quote cite { font-size: .72rem; font-weight: 700; letter-spacing: .08em; color: var(--orange); font-style: normal; }
+
+    .about-perks { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 30px; }
+    .perk { display: flex; align-items: flex-start; gap: 12px; }
+    .perk-icon { font-size: 1.2rem; margin-top: 1px; }
+    .perk h4 { font-size: .82rem; font-weight: 700; color: var(--cream); margin-bottom: 2px; }
+    .perk p  { font-size: .74rem; color: var(--muted); line-height: 1.4; }
+
+    /* ─── OUTDOOR DECK ───────────────────────────────────────── */
+    .deck-section { padding: 100px 0; background: var(--dark-section); position: relative; }
+    .deck-section::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-lit), transparent);
+    }
+
+    .deck-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 48px; }
+    .deck-img { border-radius: 8px; overflow: hidden; aspect-ratio: 4/3; background: #1A1000; position: relative; }
+    .deck-img:first-child { grid-column: span 2; }
+    .deck-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s; }
+    .deck-img:hover img { transform: scale(1.06); }
+
+    /* ─── GALLERY ────────────────────────────────────────────── */
+    .gallery-section { padding: 100px 0; background: var(--dark); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: 200px;
+      gap: 8px; margin-top: 48px;
+    }
+    .g-item { overflow: hidden; border-radius: 6px; cursor: pointer; background: var(--dark-card); position: relative; }
+    .g-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s; }
+    .g-item:hover img { transform: scale(1.08); }
+    .g-item::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.5), transparent);
+      opacity: 0; transition: opacity .3s;
+    }
+    .g-item:hover::after { opacity: 1; }
+
+    .g-item:nth-child(1) { grid-column: span 5; grid-row: span 2; }
+    .g-item:nth-child(2) { grid-column: span 4; grid-row: span 2; }
+    .g-item:nth-child(3) { grid-column: span 3; }
+    .g-item:nth-child(4) { grid-column: span 3; }
+    .g-item:nth-child(5) { grid-column: span 4; }
+    .g-item:nth-child(6) { grid-column: span 4; }
+    .g-item:nth-child(7) { grid-column: span 4; }
+
+    /* ─── REVIEWS ────────────────────────────────────────────── */
+    .reviews-section { padding: 100px 0; background: var(--dark-section); }
+
+    .reviews-badges {
+      display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin: 32px 0 48px;
+    }
+    .platform-badge {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--dark-card); border: 1px solid var(--border-lit);
+      border-radius: 100px; padding: 9px 18px;
+      font-size: .75rem; font-weight: 600; color: var(--muted-light);
+    }
+    .platform-badge .stars { color: #FFD700; letter-spacing: 2px; font-size: .65rem; }
+
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+
+    .review-card {
+      background: var(--dark-card); border: 1px solid var(--border-lit);
+      border-radius: 8px; padding: 28px; transition: all .3s;
+    }
+    .review-card:hover { border-color: var(--border-lit); transform: translateY(-5px); box-shadow: 0 20px 48px rgba(0,0,0,.35); }
+    .review-stars { color: #FFD700; font-size: .85rem; letter-spacing: 2px; margin-bottom: 14px; }
+    .review-text { font-size: .88rem; color: var(--muted-light); line-height: 1.72; font-style: italic; margin-bottom: 20px; }
+    .review-author { display: flex; align-items: center; gap: 12px; }
+    .review-avatar {
+      width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--orange), var(--amber));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: .95rem; color: #fff;
+    }
+    .review-author-name { font-size: .83rem; font-weight: 700; color: var(--cream); }
+    .review-author-src  { font-size: .72rem; color: var(--muted); }
+
+    /* ─── LOCATION ───────────────────────────────────────────── */
+    .location-section { padding: 100px 0; background: var(--dark); }
+    .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+
+    .loc-item { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 28px; }
+    .loc-icon {
+      width: 44px; height: 44px; border-radius: 8px; flex-shrink: 0;
+      background: var(--faint); border: 1px solid rgba(255,107,26,.25);
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+    .loc-item h4 { font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--orange); margin-bottom: 6px; }
+    .loc-item p, .loc-item a { font-size: .92rem; color: var(--muted-light); line-height: 1.6; }
+    .loc-item a:hover { color: var(--orange); }
+
+    .hours-table { display: grid; grid-template-columns: auto 1fr; gap: 4px 20px; }
+    .h-day { font-size: .85rem; font-weight: 600; color: var(--cream); padding: 3px 0; }
+    .h-time { font-size: .85rem; color: var(--muted-light); padding: 3px 0; }
+
+    .map-box {
+      border-radius: 8px; overflow: hidden; height: 380px;
+      border: 1px solid var(--border-lit); background: var(--dark-card);
+    }
+    .map-box iframe { width: 100%; height: 100%; border: none; filter: invert(.9) hue-rotate(180deg); }
+
+    /* ─── FOOTER ─────────────────────────────────────────────── */
+    .footer { background: #050505; border-top: 1px solid var(--border); }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px; padding: 56px 0 40px;
+    }
+    .footer-brand .nav-brand-name { font-size: 2rem; display: block; margin-bottom: 3px; }
+    .footer-brand .nav-brand-sub  { display: block; margin-bottom: 14px; }
+    .footer-tagline { font-size: .85rem; color: var(--muted); line-height: 1.7; max-width: 260px; }
+
+    .footer-col h4 { font-size: .65rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col a { font-size: .85rem; color: var(--muted-light); transition: color .2s; }
+    .footer-col a:hover { color: var(--orange); }
+
+    .footer-bottom {
+      padding: 18px 0; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .footer-bottom span { font-size: .75rem; color: var(--muted); }
+    .footer-bottom .hl { color: var(--orange); }
+
+    /* ─── SCROLL TOP ─────────────────────────────────────────── */
+    .scroll-top {
+      position: fixed; bottom: 28px; right: 28px;
+      width: 44px; height: 44px; border-radius: 8px;
+      background: var(--orange); display: flex; align-items: center; justify-content: center;
+      opacity: 0; transform: translateY(16px); transition: all .3s; z-index: 100;
+    }
+    .scroll-top.show { opacity: 1; transform: none; }
+    .scroll-top:hover { background: var(--amber); }
+    .scroll-top svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .specials-grid { grid-template-columns: repeat(4, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-phone, .nav-right .btn { display: none; }
+      .hamburger { display: flex; }
+
+      .wings-grid { grid-template-columns: 1fr; gap: 40px; }
+      .wings-text { padding: 0; }
+
+      .about-grid, .location-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-img-badge { display: none; }
+
+      .deck-grid { grid-template-columns: 1fr 1fr; }
+      .deck-img:first-child { grid-column: span 2; }
+
+      .reviews-grid { grid-template-columns: 1fr; }
+
+      .specials-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 160px;
+      }
+      .g-item:nth-child(n) { grid-column: span 1; grid-row: span 1; }
+      .g-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    }
+
+    @media (max-width: 540px) {
+      .hero-wing-call { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .specials-grid { grid-template-columns: repeat(2, 1fr); }
+      .flavor-grid { grid-template-columns: 1fr; }
+      .tab-panel.active { grid-template-columns: 1fr; }
+      .about-perks { grid-template-columns: 1fr; }
+      .wing-strip-sep { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════ NAV ════════════════════════════════════════════════════ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">
+      <img src="Logo.jpg" alt="Chubby'z Logo">
+      <div class="nav-brand-text">
+        <span class="nav-brand-name">CHUBBY'Z</span>
+        <span class="nav-brand-sub">Tavern &amp; Grille · Port Charlotte, FL</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#wings">Wings</a></li>
+      <li><a href="#specials">Specials</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#location">Find Us</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="tel:9416130002" class="nav-phone">(941) 613-0002</a>
+      <a href="#location" class="btn btn-primary">Get Directions</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ════ MOBILE MENU ══════════════════════════════════════════════ -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#wings">Wings</a>
+  <a href="#specials">Specials</a>
+  <a href="#menu">Menu</a>
+  <a href="#about">Our Story</a>
+  <a href="#location">Find Us</a>
+  <a href="tel:9416130002" style="color:var(--orange)">(941) 613-0002</a>
+</div>
+
+<!-- ════ HERO ════════════════════════════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-bg" id="heroBg">
+    <img src="Wings and Sauce.jpg" alt="Chubby'z Award-Winning Wings">
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">Award-Winning · Port Charlotte, Florida</div>
+    <h1 class="hero-title">
+      CHARLOTTE COUNTY'S
+      <span class="accent">#1 WINGS</span>
+    </h1>
+    <p class="hero-sub">
+      The most affordable, most talked-about wings in all of Southwest Florida —
+      and they've always been right here in Port Charlotte.
+    </p>
+    <div class="hero-wing-call">
+      <div class="price">50¢</div>
+      <div class="detail">
+        <strong>Wing Night — Every Tue · Thu · Sun</strong>
+        <span>Dine-in per wing &nbsp;|&nbsp; 70¢ to-go</span>
+      </div>
+    </div>
+    <div class="hero-ctas">
+      <a href="#menu" class="btn btn-primary">See Full Menu</a>
+      <a href="#specials" class="btn btn-outline">Weekly Specials</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    Scroll
+  </div>
+</section>
+
+<!-- ════ WING NIGHTS STRIP ════════════════════════════════════════ -->
+<div class="wing-strip">
+  <div class="container">
+    <div class="wing-strip-inner">
+      <div class="wing-strip-item">
+        🔥 <span class="wing-strip-price">50¢</span>&nbsp;Wings Every Tuesday
+      </div>
+      <div class="wing-strip-sep">|</div>
+      <div class="wing-strip-item">
+        🔥 <span class="wing-strip-price">50¢</span>&nbsp;Wings Every Thursday
+      </div>
+      <div class="wing-strip-sep">|</div>
+      <div class="wing-strip-item">
+        🔥 <span class="wing-strip-price">50¢</span>&nbsp;Wings Every Sunday
+      </div>
+      <div class="wing-strip-sep">|</div>
+      <div class="wing-strip-item">
+        Dine-in &nbsp;·&nbsp; 70¢ To-Go
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ WINGS FEATURE ════════════════════════════════════════════ -->
+<section class="wings-section" id="wings">
+  <div class="container">
+
+    <div class="wings-grid">
+      <div class="wings-img rev-l">
+        <img src="Wings and Sauce.jpg" alt="Chubby'z Buffalo Wings with sauce">
+        <div class="wings-img-badge">Award Winning</div>
+      </div>
+      <div class="wings-text rev-r">
+        <span class="label">Charlotte County's Finest</span>
+        <h2 class="title">THE WINGS<br>EVERYONE IS<br>TALKING ABOUT</h2>
+        <p class="wings-desc">
+          Every batch fried to order — never sitting under a lamp. Naked, breaded,
+          or boneless. Sauced and sticky or dry-rubbed and crispy. Pick your flavor,
+          pick your count, and let us do the rest.
+        </p>
+        <div class="flavor-grid">
+          <div class="flavor"><div class="flavor-dot"></div><span class="flavor-name">Buffalo (Mild / Med / Hot)</span></div>
+          <div class="flavor"><div class="flavor-dot"></div><span class="flavor-name">Garlic Parmesan</span></div>
+          <div class="flavor"><div class="flavor-dot"></div><span class="flavor-name">BBQ</span></div>
+          <div class="flavor"><div class="flavor-dot"></div><span class="flavor-name">Honey Garlic</span></div>
+          <div class="flavor"><div class="flavor-dot"></div><span class="flavor-name">Lemon Pepper</span></div>
+          <div class="flavor"><div class="flavor-dot"></div><span class="flavor-name">Teriyaki</span></div>
+          <div class="flavor"><div class="flavor-dot"></div><span class="flavor-name">Sweet Chili</span></div>
+          <div class="flavor"><div class="flavor-dot"></div><span class="flavor-name">Naked</span></div>
+        </div>
+        <a href="#menu" class="btn btn-primary">Full Wing Menu &amp; Pricing</a>
+      </div>
+    </div>
+
+    <div class="wings-pair rev">
+      <div class="wings-pair-img">
+        <img src="Wings 2.jpg" alt="Chubby'z Garlic Parmesan Wings">
+      </div>
+      <div class="wings-pair-img">
+        <img src="Platter.jpg" alt="Chubby'z Food Platter">
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════ WEEKLY SPECIALS ══════════════════════════════════════════ -->
+<section class="specials-section" id="specials">
+  <div class="container">
+    <div class="rev" style="text-align:center">
+      <span class="label">Every Single Week</span>
+      <h2 class="title" style="margin:0 auto 10px">WEEKLY SPECIALS</h2>
+      <p class="subtitle" style="margin:0 auto">
+        Something great every day of the week. Three wing nights, two fish fries,
+        and burger combos — Charlotte County never had it so good.
+      </p>
+    </div>
+
+    <div class="specials-grid rev">
+      <div class="special-card" data-day="monday">
+        <div class="special-day">Monday</div>
+        <div class="special-icon">🍔</div>
+        <div class="special-price">$8.95</div>
+        <div class="special-desc">Burger Combo</div>
+      </div>
+      <div class="special-card wing-night" data-day="tuesday">
+        <div class="special-day">Tuesday</div>
+        <div class="special-icon">🔥</div>
+        <div class="special-price">50¢</div>
+        <div class="special-desc">Per Wing (dine-in)<br>70¢ to-go</div>
+      </div>
+      <div class="special-card" data-day="wednesday">
+        <div class="special-day">Wednesday</div>
+        <div class="special-icon">🐟</div>
+        <div class="special-price">$6.95</div>
+        <div class="special-desc">Fish Fry</div>
+      </div>
+      <div class="special-card wing-night" data-day="thursday">
+        <div class="special-day">Thursday</div>
+        <div class="special-icon">🔥</div>
+        <div class="special-price">50¢</div>
+        <div class="special-desc">Per Wing (dine-in)<br>70¢ to-go</div>
+      </div>
+      <div class="special-card" data-day="friday">
+        <div class="special-day">Friday</div>
+        <div class="special-icon">🐟</div>
+        <div class="special-price">$8.95</div>
+        <div class="special-desc">All-U-Can-Eat<br>Fish Fry</div>
+      </div>
+      <div class="special-card" data-day="saturday">
+        <div class="special-day">Saturday</div>
+        <div class="special-icon">🍔</div>
+        <div class="special-price">$8.95</div>
+        <div class="special-desc">Burger Combo</div>
+      </div>
+      <div class="special-card wing-night" data-day="sunday">
+        <div class="special-day">Sunday</div>
+        <div class="special-icon">🔥</div>
+        <div class="special-price">50¢</div>
+        <div class="special-desc">Per Wing (dine-in)<br>70¢ to-go</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ MENU ═════════════════════════════════════════════════════ -->
+<section class="menu-section" id="menu">
+  <div class="container">
+    <div class="rev" style="text-align:center">
+      <span class="label">Full Menu</span>
+      <h2 class="title">SOMETHING FOR EVERYONE</h2>
+    </div>
+
+    <div class="menu-tabs rev">
+      <button class="tab-btn active" data-tab="wings">🔥 Wings</button>
+      <button class="tab-btn" data-tab="starters">🧅 Starters</button>
+      <button class="tab-btn" data-tab="burgers">🍔 Burgers &amp; Sandwiches</button>
+      <button class="tab-btn" data-tab="seafood">🦐 Seafood</button>
+      <button class="tab-btn" data-tab="pizza">🍕 Pizza</button>
+      <button class="tab-btn" data-tab="sides">🍟 Sides</button>
+      <button class="tab-btn" data-tab="kids">👶 Kids</button>
+    </div>
+
+    <!-- WINGS -->
+    <div class="tab-panel active" data-panel="wings">
+      <div class="menu-item">
+        <div>
+          <div class="menu-item-name">10-Piece Wings</div>
+          <div class="menu-item-desc">Traditional, breaded, or boneless. Your choice of sauce or dry rub. Served with celery &amp; ranch or blue cheese.</div>
+        </div>
+        <div class="menu-item-price">$9.95</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="menu-item-name">20-Piece Wings</div>
+          <div class="menu-item-desc">Perfect for sharing. Mix &amp; match two sauces.</div>
+        </div>
+        <div class="menu-item-price">MKT</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="menu-item-name">50-Piece Wings</div>
+          <div class="menu-item-desc">Go big. Feed the crew. Best value per wing.</div>
+        </div>
+        <div class="menu-item-price">$36.95</div>
+      </div>
+      <div class="menu-item" style="border-top:1px solid var(--orange);background:var(--faint)">
+        <div>
+          <div class="menu-item-name" style="color:var(--orange)">🔥 Wing Night Special</div>
+          <div class="menu-item-desc">Dine-in every Tuesday, Thursday &amp; Sunday</div>
+        </div>
+        <div class="menu-item-price" style="font-size:1.5rem">50¢ each</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="menu-item-name">Sauces &amp; Rubs</div>
+          <div class="menu-item-desc">Buffalo (Mild/Med/Hot) · BBQ · Garlic Parmesan · Honey Garlic · Lemon Pepper · Teriyaki · Sweet Chili · Naked</div>
+        </div>
+        <div class="menu-item-price">Incl.</div>
+      </div>
+    </div>
+
+    <!-- STARTERS -->
+    <div class="tab-panel" data-panel="starters">
+      <div class="menu-item">
+        <div><div class="menu-item-name">Sample Platter</div><div class="menu-item-desc">A little bit of everything — perfect for the table.</div></div>
+        <div class="menu-item-price">$14.95</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Nachos Supreme</div><div class="menu-item-desc">Tortilla chips piled with cheese, jalapeños, sour cream &amp; salsa.</div></div>
+        <div class="menu-item-price">$12.95</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Jalapeño Poppers</div><div class="menu-item-desc">Cream-cheese stuffed, battered &amp; fried golden.</div></div>
+        <div class="menu-item-price">$7.95</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Mozzarella Sticks</div><div class="menu-item-desc">Classic bar starter. Served with marinara.</div></div>
+        <div class="menu-item-price">$7.95</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Potato Skins</div><div class="menu-item-desc">Loaded with cheese, bacon &amp; sour cream.</div></div>
+        <div class="menu-item-price">$8.95</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Coconut Shrimp</div><div class="menu-item-desc">Tropical and crispy. Served with sweet chili dipping sauce.</div></div>
+        <div class="menu-item-price">$11.95</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Fried Mushrooms</div><div class="menu-item-desc">Beer-battered and golden. Ranch on the side.</div></div>
+        <div class="menu-item-price">$6.95</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Mac &amp; Cheese Bites</div><div class="menu-item-desc">Gooey on the inside, crunchy on the outside.</div></div>
+        <div class="menu-item-price">$7.95</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Southwestern Egg Rolls</div><div class="menu-item-desc">Black bean, corn, cheese &amp; jalapeño. Avocado ranch for dipping.</div></div>
+        <div class="menu-item-price">$9.95</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Grilled Ahi Tuna</div><div class="menu-item-desc">Seared rare. Served with wasabi and soy.</div></div>
+        <div class="menu-item-price">$13.95</div>
+      </div>
+    </div>
+
+    <!-- BURGERS -->
+    <div class="tab-panel" data-panel="burgers">
+      <div class="menu-item" style="background:var(--faint);border-top:1px solid rgba(255,107,26,.3)">
+        <div>
+          <div class="menu-item-name" style="color:var(--orange)">🍔 Burger Combo Special</div>
+          <div class="menu-item-desc">Every Monday &amp; Saturday — burger + side + drink</div>
+        </div>
+        <div class="menu-item-price">$8.95</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Classic Cheeseburger</div><div class="menu-item-desc">½ lb patty, American cheese, lettuce, tomato, red onion, pickles.</div></div>
+        <div class="menu-item-price">MKT</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Reuben</div><div class="menu-item-desc">Corned beef, Swiss, sauerkraut, Thousand Island on marble rye.</div></div>
+        <div class="menu-item-price">MKT</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Tuna Melt</div><div class="menu-item-desc">House tuna salad, melted Swiss on toasted sourdough.</div></div>
+        <div class="menu-item-price">MKT</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Cuban Sandwich</div><div class="menu-item-desc">Ham, roasted pork, Swiss, mustard, pickles. Pressed.</div></div>
+        <div class="menu-item-price">MKT</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Philly Cheesesteak</div><div class="menu-item-desc">Shaved beef, peppers, onions, provolone on a hoagie roll.</div></div>
+        <div class="menu-item-price">MKT</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Gyro</div><div class="menu-item-desc">Seasoned gyro meat, tzatziki, tomato, onion on flatbread.</div></div>
+        <div class="menu-item-price">MKT</div>
+      </div>
+    </div>
+
+    <!-- SEAFOOD -->
+    <div class="tab-panel" data-panel="seafood">
+      <div class="menu-item" style="background:var(--faint);border-top:1px solid rgba(255,107,26,.3)">
+        <div>
+          <div class="menu-item-name" style="color:var(--orange)">🐟 All-U-Can-Eat Fish Fry — Every Friday</div>
+          <div class="menu-item-desc">Charlotte County's weekly fish fry tradition</div>
+        </div>
+        <div class="menu-item-price">$8.95</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="menu-item-name">Fish Fry</div>
+          <div class="menu-item-desc">Wednesday special. Classic fried fish with fries &amp; slaw.</div>
+        </div>
+        <div class="menu-item-price">$6.95</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Fish &amp; Chips</div><div class="menu-item-desc">Beer-battered cod, thick-cut fries, malt vinegar &amp; tartar sauce.</div></div>
+        <div class="menu-item-price">$11.95</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Seafood Combo</div><div class="menu-item-desc">Shrimp, fish &amp; clams. A Southwest Florida classic.</div></div>
+        <div class="menu-item-price">$14.95</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Fried Shrimp Basket</div><div class="menu-item-desc">Crispy Gulf shrimp with cocktail sauce &amp; fries.</div></div>
+        <div class="menu-item-price">$12.95</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Tuna Dinner</div><div class="menu-item-desc">Grilled or blackened tuna steak with two sides.</div></div>
+        <div class="menu-item-price">$13.95</div>
+      </div>
+    </div>
+
+    <!-- PIZZA -->
+    <div class="tab-panel" data-panel="pizza">
+      <div class="menu-item">
+        <div><div class="menu-item-name">12" Cheese Pizza</div><div class="menu-item-desc">Fresh-made dough, house tomato sauce, mozzarella.</div></div>
+        <div class="menu-item-price">$6.95</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Flatbread Artisan Pizza</div><div class="menu-item-desc">Ask your server for today's specialty topping combinations.</div></div>
+        <div class="menu-item-price">$8.95</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">French Bread Pizza</div><div class="menu-item-desc">Toasted French bread, sauce, cheese &amp; your choice of toppings.</div></div>
+        <div class="menu-item-price">$7.95</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Cauliflower Pizza</div><div class="menu-item-desc">Gluten-friendly crust with house sauce and mozzarella.</div></div>
+        <div class="menu-item-price">$8.95</div>
+      </div>
+    </div>
+
+    <!-- SIDES -->
+    <div class="tab-panel" data-panel="sides">
+      <div class="menu-item">
+        <div><div class="menu-item-name">French Fries</div><div class="menu-item-desc">Golden and crispy. Add seasoning or cheese.</div></div>
+        <div class="menu-item-price">$2.95</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Onion Rings</div><div class="menu-item-desc">Thick-cut, battered &amp; fried. A fan-favorite side.</div></div>
+        <div class="menu-item-price">$4.95</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Sweet Potato Fries</div><div class="menu-item-desc">Crispy sweet potato with dipping sauce.</div></div>
+        <div class="menu-item-price">$4.95</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Cole Slaw</div><div class="menu-item-desc">Fresh and creamy house-made slaw.</div></div>
+        <div class="menu-item-price">$2.95</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Mac &amp; Cheese</div><div class="menu-item-desc">Creamy, cheesy, comforting.</div></div>
+        <div class="menu-item-price">$4.95</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Garlic Bread</div><div class="menu-item-desc">Toasted &amp; buttered. Add cheese for extra.</div></div>
+        <div class="menu-item-price">$2.95</div>
+      </div>
+    </div>
+
+    <!-- KIDS -->
+    <div class="tab-panel" data-panel="kids">
+      <div class="menu-item">
+        <div><div class="menu-item-name">Kids Burger</div><div class="menu-item-desc">Small patty with cheese, ketchup &amp; fries.</div></div>
+        <div class="menu-item-price">$5.95</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Chicken Tenders</div><div class="menu-item-desc">Crispy tenders with dipping sauce &amp; fries.</div></div>
+        <div class="menu-item-price">$6.95</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Kids Wings</div><div class="menu-item-desc">A smaller order, same great flavor. Mild sauce only.</div></div>
+        <div class="menu-item-price">$5.95</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Fish Fingers</div><div class="menu-item-desc">Golden-fried fish with tartar sauce &amp; fries.</div></div>
+        <div class="menu-item-price">$5.95</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Hot Dog</div><div class="menu-item-desc">Classic kids' hot dog with fries.</div></div>
+        <div class="menu-item-price">$5.95</div>
+      </div>
+    </div>
+
+    <p class="menu-note rev">
+      Prices may vary — ask your server or call us at <a href="tel:9416130002">(941) 613-0002</a> for today's specials.
+      We're proud to be Charlotte County's most affordable spot.
+    </p>
+  </div>
+</section>
+
+<!-- ════ ABOUT ════════════════════════════════════════════════════ -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap rev-l">
+        <div class="about-img-main">
+          <img src="Bar.jpg" alt="Chubby'z bar">
+        </div>
+        <div class="about-img-badge">
+          <div class="big">#1</div>
+          <div class="small">Wings in<br>Charlotte County</div>
+        </div>
+      </div>
+
+      <div class="rev-r">
+        <span class="label">Our Story</span>
+        <h2 class="title">A CHARLOTTE COUNTY INSTITUTION</h2>
+        <p class="about-body">
+          Chubby'z isn't just a bar — it's where Charlotte County comes together.
+          Whether you're a local who's been coming here for years or you just discovered
+          the heart of Southwest Florida, there's always a seat at the bar and a plate
+          of wings with your name on it.
+        </p>
+        <p class="about-body">
+          No-frills, all-heart. Cold beer, great food, good people, and wings
+          that locals have been raving about since day one. You won't find a better
+          wing at a better price anywhere in the county — and that's not just talk,
+          that's Charlotte County's verdict.
+        </p>
+        <div class="about-quote">
+          <p>"This bar was built by and is dedicated to Donald Lutinski —
+          a man who believed in community, great food, and always keeping
+          the beer cold and the wings hot."</p>
+          <cite>Donald Lutinski · 1965 – 2011</cite>
+        </div>
+        <div class="about-perks">
+          <div class="perk"><div class="perk-icon">📺</div><div><h4>All the Games</h4><p>Multiple big-screen TVs, every sport, every game</p></div></div>
+          <div class="perk"><div class="perk-icon">🍺</div><div><h4>Full Bar</h4><p>Draft, bottles, cocktails &amp; spirits — always cold</p></div></div>
+          <div class="perk"><div class="perk-icon">🌴</div><div><h4>Outdoor Deck</h4><p>Florida living — open-air seating with great views</p></div></div>
+          <div class="perk"><div class="perk-icon">👥</div><div><h4>Local Staple</h4><p>Part of Port Charlotte since the beginning</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ OUTDOOR DECK ═════════════════════════════════════════════ -->
+<section class="deck-section" id="deck">
+  <div class="container">
+    <div class="rev" style="text-align:center">
+      <span class="label">The Great Outdoors</span>
+      <h2 class="title">FLORIDA LIVING,<br>DONE RIGHT</h2>
+      <p class="subtitle" style="margin:0 auto 0">
+        Gorgeous Southwest Florida weather, cold drinks in hand, wings on the way.
+        Chubby'z outdoor deck is Port Charlotte's favorite spot to kick back.
+      </p>
+    </div>
+    <div class="deck-grid rev">
+      <div class="deck-img">
+        <img src="Outside deck 1.jpg" alt="Chubby'z outdoor deck">
+      </div>
+      <div class="deck-img">
+        <img src="Outside Deck 2.jpg" alt="Chubby'z outdoor patio">
+      </div>
+      <div class="deck-img">
+        <img src="Heater.jpg" alt="Chubby'z outdoor seating">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ GALLERY ══════════════════════════════════════════════════ -->
+<section class="gallery-section" id="gallery">
+  <div class="container">
+    <div class="rev" style="text-align:center">
+      <span class="label">The Scene</span>
+      <h2 class="title">COME SEE FOR YOURSELF</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="g-item"><img src="Wings and Sauce.jpg"  alt="Wings"></div>
+      <div class="g-item"><img src="Inside 1.jpg"        alt="Chubby'z inside"></div>
+      <div class="g-item"><img src="Burger and Rings.jpg" alt="Burger &amp; Onion Rings"></div>
+      <div class="g-item"><img src="Fish and Chips.jpg"  alt="Fish &amp; Chips"></div>
+      <div class="g-item"><img src="Pizza Pasta.jpg"     alt="Pizza &amp; Pasta"></div>
+      <div class="g-item"><img src="Rueben 2.jpg"        alt="Reuben Sandwich"></div>
+      <div class="g-item"><img src="Tuna Melt.jpg"       alt="Tuna Melt"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ REVIEWS ══════════════════════════════════════════════════ -->
+<section class="reviews-section" id="reviews">
+  <div class="container">
+    <div class="rev" style="text-align:center">
+      <span class="label">Word on the Street</span>
+      <h2 class="title">WHAT LOCALS ARE SAYING</h2>
+    </div>
+    <div class="reviews-badges rev">
+      <div class="platform-badge"><span class="stars">★★★★★</span>&nbsp; TripAdvisor</div>
+      <div class="platform-badge"><span class="stars">★★★★★</span>&nbsp; Yelp</div>
+      <div class="platform-badge"><span class="stars">★★★★★</span>&nbsp; Google</div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card rev">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Best wings in Charlotte County — it's not even close. We've been coming here for years and they never disappoint. The prices are unbelievable for what you get."</p>
+        <div class="review-author">
+          <div class="review-avatar">M</div>
+          <div>
+            <div class="review-author-name">Mike T.</div>
+            <div class="review-author-src">Port Charlotte Local · TripAdvisor</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card rev">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"If you haven't been to Chubby'z, you don't know Charlotte County. The garlic parm wings are absolutely insane. Staff treats you like family every single time."</p>
+        <div class="review-author">
+          <div class="review-avatar">S</div>
+          <div>
+            <div class="review-author-name">Sandra K.</div>
+            <div class="review-author-src">Punta Gorda · Yelp</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card rev">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Moved here from up north and this is the first place that felt like home. Wings are legit, beer is always cold, and 50-cent wing night changes your whole week."</p>
+        <div class="review-author">
+          <div class="review-avatar">J</div>
+          <div>
+            <div class="review-author-name">Joe R.</div>
+            <div class="review-author-src">Port Charlotte · Google</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ LOCATION ═════════════════════════════════════════════════ -->
+<section class="location-section" id="location">
+  <div class="container">
+    <div class="location-grid">
+      <div class="rev-l">
+        <span class="label">Find Us</span>
+        <h2 class="title">RIGHT IN THE<br>HEART OF PORT<br>CHARLOTTE</h2>
+
+        <div class="loc-item">
+          <div class="loc-icon">📍</div>
+          <div>
+            <h4>Address</h4>
+            <p>4109 Tamiami Trl<br>Port Charlotte, FL 33952</p>
+          </div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-icon">📞</div>
+          <div>
+            <h4>Phone</h4>
+            <a href="tel:9416130002">(941) 613-0002</a>
+          </div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-icon">🕐</div>
+          <div>
+            <h4>Hours</h4>
+            <div class="hours-table">
+              <span class="h-day">Monday – Saturday</span><span class="h-time">11:00 AM – 2:00 AM</span>
+              <span class="h-day">Sunday</span><span class="h-time">11:00 AM – 12:00 AM</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://www.google.com/maps/dir/?api=1&destination=4109+Tamiami+Trail,+Port+Charlotte,+FL+33952" class="btn btn-primary" target="_blank" rel="noopener">
+          Open in Google Maps
+        </a>
+      </div>
+
+      <div class="rev-r">
+        <div class="map-box" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;padding:40px;">
+          <div style="font-size:3.5rem;">📍</div>
+          <div>
+            <div style="font-family:var(--ff-display);font-size:2rem;color:var(--white);line-height:1;margin-bottom:6px;">4109 TAMIAMI TRL</div>
+            <div style="font-size:.9rem;color:var(--muted-light);margin-bottom:4px;">Port Charlotte, FL 33952</div>
+            <div style="font-size:.8rem;color:var(--muted);">Right on the Tamiami Trail — the heart of Charlotte County</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;width:100%;max-width:280px;">
+            <a href="https://www.google.com/maps/dir/?api=1&destination=4109+Tamiami+Trail,+Port+Charlotte,+FL+33952" target="_blank" rel="noopener" class="btn btn-primary" style="justify-content:center;">Open in Google Maps</a>
+            <a href="https://maps.apple.com/?q=4109+Tamiami+Trail,+Port+Charlotte,+FL+33952" target="_blank" rel="noopener" class="btn btn-outline" style="justify-content:center;">Open in Apple Maps</a>
+          </div>
+          <div style="display:flex;gap:24px;margin-top:8px;">
+            <div style="text-align:center;">
+              <div style="font-family:var(--ff-display);font-size:1.4rem;color:var(--orange);">11AM</div>
+              <div style="font-size:.65rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;">Opens Daily</div>
+            </div>
+            <div style="width:1px;background:var(--border-lit);"></div>
+            <div style="text-align:center;">
+              <div style="font-family:var(--ff-display);font-size:1.4rem;color:var(--orange);">2AM</div>
+              <div style="font-size:.65rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;">Mon–Sat Close</div>
+            </div>
+            <div style="width:1px;background:var(--border-lit);"></div>
+            <div style="text-align:center;">
+              <div style="font-family:var(--ff-display);font-size:1.4rem;color:var(--orange);">12AM</div>
+              <div style="font-size:.65rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;">Sun Close</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FOOTER ═══════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="nav-brand-name">CHUBBY'Z</span>
+        <span class="nav-brand-sub">Tavern &amp; Grille · Port Charlotte, FL</span>
+        <p class="footer-tagline">
+          Charlotte County's favorite sports bar and award-winning wings since the beginning.
+          Built by and dedicated to Donald Lutinski, 1965–2011.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="#wings">Award-Winning Wings</a></li>
+          <li><a href="#menu">Burgers &amp; Sandwiches</a></li>
+          <li><a href="#menu">Seafood</a></li>
+          <li><a href="#menu">Pizza</a></li>
+          <li><a href="#menu">Starters</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Specials</h4>
+        <ul>
+          <li><a href="#specials">50¢ Wing Nights (Tue/Thu/Sun)</a></li>
+          <li><a href="#specials">Fish Fry Wednesday $6.95</a></li>
+          <li><a href="#specials">All-U-Can-Eat Friday $8.95</a></li>
+          <li><a href="#specials">Burger Combo (Mon/Sat) $8.95</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Visit Us</h4>
+        <ul>
+          <li><a href="#location">4109 Tamiami Trl, Port Charlotte</a></li>
+          <li><a href="tel:9416130002">(941) 613-0002</a></li>
+          <li><a href="#location">Mon–Sat: 11am – 2am</a></li>
+          <li><a href="#location">Sunday: 11am – midnight</a></li>
+          <li><a href="#gallery">Photo Gallery</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 <span class="hl">Chubby'z Tavern &amp; Grille</span> · Port Charlotte, Florida</span>
+      <span>The Heart of Charlotte County</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll to top -->
+<button class="scroll-top" id="scrollTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<script>
+  /* ── NAV SCROLL ───────────────────────────────────────── */
+  const nav       = document.getElementById('nav');
+  const scrollBtn = document.getElementById('scrollTop');
+
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    nav.classList.toggle('scrolled', y > 50);
+    scrollBtn.classList.toggle('show', y > 400);
+  });
+
+  scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* ── HAMBURGER ────────────────────────────────────────── */
+  const ham   = document.getElementById('hamburger');
+  const mMenu = document.getElementById('mobileMenu');
+  const mClose= document.getElementById('mobileClose');
+
+  ham.addEventListener('click', () => {
+    mMenu.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+  const closeMenu = () => { mMenu.classList.remove('open'); document.body.style.overflow = ''; };
+  mClose.addEventListener('click', closeMenu);
+  mMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+
+  /* ── PARALLAX HERO ────────────────────────────────────── */
+  const heroBg = document.getElementById('heroBg');
+  const onScroll = () => {
+    if (!heroBg) return;
+    const y = window.scrollY;
+    if (y < window.innerHeight) {
+      heroBg.style.transform = `scale(1.08) translateY(${y * 0.25}px)`;
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ── MENU TABS ────────────────────────────────────────── */
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const t = btn.dataset.tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelector(`[data-panel="${t}"]`).classList.add('active');
+    });
+  });
+
+  /* ── TODAY'S SPECIAL ──────────────────────────────────── */
+  const dayNames = ['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+  const today    = dayNames[new Date().getDay()];
+  const todayCard = document.querySelector(`[data-day="${today}"]`);
+  if (todayCard) {
+    todayCard.classList.add('today');
+    const tag = document.createElement('div');
+    tag.className = 'today-tag';
+    tag.textContent = 'TODAY';
+    todayCard.prepend(tag);
+  }
+
+  /* ── SCROLL REVEAL ────────────────────────────────────── */
+  const revEls = document.querySelectorAll('.rev, .rev-l, .rev-r');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('on');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+
+  revEls.forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 5) * 0.07}s`;
+    io.observe(el);
+  });
+</script>
+</body>
+</html>
